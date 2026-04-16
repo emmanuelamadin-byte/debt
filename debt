@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emmy White Finance Tool</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: #111;
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom: 1px solid #333;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #ffffff;
+    }
+
+    .header p {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      border: 1px solid #333;
+    }
+
+    label {
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px 0;
+      border: none;
+      border-radius: 8px;
+      background: #2a2a2a;
+      color: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #ffffff;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ddd;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #222;
+      border: 1px solid #333;
+      white-space: pre-line;
+    }
+
+    .cta {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #aaa;
+      text-align: center;
+    }
+
+    .highlight {
+      color: #fff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Emmy White Finance Tool</h1>
+  <p>Should you take a loan or bring in equity? Find out instantly.</p>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <label>Monthly Revenue (₦)</label>
+    <input type="number" id="revenue">
+
+    <label>Monthly Expenses (₦)</label>
+    <input type="number" id="expenses">
+
+    <label>Loan Amount Needed (₦)</label>
+    <input type="number" id="loan">
+
+    <label>Expected Growth After Funding (%)</label>
+    <input type="number" id="increase">
+
+    <button onclick="calculate()">Check My Funding Option</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="cta">
+    Built to help small business owners make smarter funding decisions.<br><br>
+    👉 Comment <span class="highlight">"LOAN"</span> on my TikTok for more tools like this.
+  </div>
+
+</div>
+
+<script>
+function calculate() {
+
+  let revenue = Number(document.getElementById("revenue").value) || 0;
+  let expenses = Number(document.getElementById("expenses").value) || 0;
+  let loan = Number(document.getElementById("loan").value) || 0;
+  let increase = Number(document.getElementById("increase").value) || 0;
+
+  let cashflow = revenue - expenses;
+  let monthlyRepayment = loan / 12;
+  let buffer = cashflow - monthlyRepayment;
+
+  let output = "";
+
+  if (cashflow <= 0) {
+    output =
+`❌ NOT READY FOR FUNDING
+
+Your business is not generating positive cashflow.
+
+Focus on stabilizing income before considering loans or equity.`;
+  }
+
+  else if (buffer < 0) {
+    output =
+`⚠️ HIGH RISK FOR LOAN
+
+Your business cashflow cannot comfortably handle repayment.
+
+👉 Equity financing or growth first is safer.`;
+  }
+
+  else if (increase >= 30 && buffer >= 0) {
+    output =
+`✅ LOAN IS RECOMMENDED
+
+Your business shows strong growth potential.
+
+👉 A loan can help you scale without giving up ownership.`;
+  }
+
+  else {
+    output =
+`⚖️ BALANCED SITUATION
+
+You are in a middle zone.
+
+👉 Either a small loan or equity could work depending on your goals.
+
+Be strategic, not emotional.`;
+  }
+
+  document.getElementById("result").innerText = output;
+}
+</script>
+
+</body>
+</html>
